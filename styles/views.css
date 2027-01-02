@@ -715,11 +715,18 @@
    ============================================================================= */
 .section__head--split {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem 1.5rem;
   max-width: none;
+}
+
+/* optical compensation: the title's content box extends below its baseline
+   (descender + leading), so lift the pill to sit on the text's visual bottom.
+   0.16em of the fluid title size: 0.16 x clamp(2rem, 4.5vw, 3.25rem). */
+.section__head--split .first-toggle {
+  margin-bottom: clamp(0.32rem, 0.72vw, 0.52rem);
 }
 
 .first-toggle {
@@ -764,7 +771,7 @@
   box-shadow: 0 1px 2px rgba(20, 18, 12, 0.25);
   transition: transform var(--t-med) var(--ease);
 }
-.first-toggle[aria-checked="true"] .first-toggle__track { background: var(--warm); }
+.first-toggle[aria-checked="true"] .first-toggle__track { background: var(--ink); }
 .first-toggle[aria-checked="true"] .first-toggle__thumb { transform: translateX(0.9rem); }
 
 /* collapse non-first entries when the switch is on */

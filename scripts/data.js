@@ -301,7 +301,8 @@ export const publications = [
       { name: 'Tencent Hunyuan Frontier' },
     ],
     firstAuthor: true,
-    venue: 'Research Preview, 2026',
+    tldr: 'Turning work/science/engineering software into RL/benchmarking environments at scale.',
+    venue: '2026',
     links: [
       { label: 'Project Page', href: 'link/appgym/' },
     ],
