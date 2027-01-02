@@ -30,7 +30,7 @@
 export const profile = {
   name: 'Pei Yang',
   // Inline links use markdown-style [label](url); they're parsed in hero.js.
-  intro: `I'm a third-year PhD student at [Show Lab](https://sites.google.com/view/showlab), National University of Singapore, advised by [Prof. Mike Shou](https://scholar.google.com/citations?user=h1-3lSoAAAAJ). Before NUS, I did my undergraduate studies at [Glasgow College, UESTC](https://www.gla.uestc.edu.cn/english/Home.htm), majoring in Electrical and Electronic Engineering. I've been working on GenAI safety and watermarking, GUI agents, and video post-training, and more recently on embodied AI.`,
+  intro: `I'm a final-year PhD student at [Show Lab](https://sites.google.com/view/showlab), National University of Singapore, advised by [Prof. Mike Shou](https://scholar.google.com/citations?user=h1-3lSoAAAAJ). Before NUS, I did my undergraduate studies at [Glasgow College, UESTC](https://www.gla.uestc.edu.cn/english/Home.htm), majoring in Electrical and Electronic Engineering. I've been working on GenAI safety and watermarking, GUI agents, and video post-training, and more recently on embodied AI. I'm currently a research intern at Tencent Hunyuan, focusing on computer-use agents.`,
   photo: 'assets/portrait.jpg',
 
   // Optional - set to null to omit.
@@ -255,25 +255,6 @@ export const publications = [
     sections: ['publications'],
   },
   {
-    id: 'uenr-600k',
-    title: 'UENR-600K: A Large-Scale Physically Grounded Dataset for Nighttime Video Deraining',
-    authors: [
-      { name: 'Pei Yang',         self: true, coFirst: true },
-      { name: 'Hai Ci',                       coFirst: true },
-      { name: 'Beibei Lin'                                  },
-      { name: 'Yiren Song'                                  },
-      { name: 'Mike Zheng Shou'                             },
-    ],
-    tldr: 'A new video nightrain dataset; a new SOTA method based on Wan 2.2 in-context.',
-    keywords: ['Video Post-Training', 'Robotics', 'Unreal Engine'],
-    venue: '2026',
-    links: [
-      { label: 'Paper',        href: 'https://arxiv.org/abs/2604.04402' },
-      { label: 'Project Page', href: 'https://showlab.github.io/UENR-600K/' },
-    ],
-    sections: ['publications'],
-  },
-  {
     id: 'actionmap',
     title: 'ActionMap: Robot Policy Learning via Voxel Action Heatmap',
     authors: [
@@ -291,6 +272,38 @@ export const publications = [
       { label: 'Paper',        href: 'https://arxiv.org/abs/2606.06904' },
       { label: 'Project Page', href: 'https://showlab.github.io/ActionMap/' },
       { label: 'Code',         href: 'https://github.com/showlab/ActionMap' },
+    ],
+    sections: ['publications'],
+  },
+  {
+    id: 'uenr-600k',
+    title: 'UENR-600K: A Large-Scale Physically Grounded Dataset for Nighttime Video Deraining',
+    authors: [
+      { name: 'Pei Yang',         self: true                },
+      { name: 'Hai Ci'                                      },
+      { name: 'Beibei Lin'                                  },
+      { name: 'Yiren Song'                                  },
+      { name: 'Mike Zheng Shou'                             },
+    ],
+    tldr: 'A new video nightrain dataset; a new SOTA method based on Wan 2.2 in-context.',
+    keywords: ['Video Post-Training', 'Robotics', 'Unreal Engine'],
+    venue: 'ICLR 2027',
+    links: [
+      { label: 'Paper',        href: 'https://arxiv.org/abs/2604.04402' },
+      { label: 'Project Page', href: 'https://showlab.github.io/UENR-600K/' },
+    ],
+    sections: ['publications'],
+  },
+  {
+    id: 'appgym',
+    title: 'AppGym: Scaling High-Fidelity Desktop Environments for Agent RL/Benchmarking',
+    authors: [
+      { name: 'Tencent Hunyuan Frontier' },
+    ],
+    firstAuthor: true,
+    venue: 'Research Preview, 2026',
+    links: [
+      { label: 'Project Page', href: 'link/appgym/' },
     ],
     sections: ['publications'],
   },
@@ -360,6 +373,8 @@ export const entries = [
   { text: 'Sichuan Provincial Outstanding Graduate (四川省优秀本科毕业生)',                         year: 2023, sections: ['honours'] },
   // 2025
   { text: 'NeurIPS 2025 Top Reviewer',                                                            year: 2025, sections: ['honours'] },
+  // 2026
+  { text: 'NeurIPS 2026 Top Reviewer',                                                            year: 2026, sections: ['honours'] },
 
   // ============================== Teaching ==============================
   { text: 'UESTC1005 Introductory Programming',           comment: 'Prof Ahmed Zoha',                            year: 2022, sections: ['teaching'] },
@@ -383,6 +398,7 @@ export const sections = [
       id: 'publications',
       title: 'Publications',
       filter: (p) => p.sections?.includes('publications'),
+      firstToggle: true,
     },
   },
 
@@ -417,7 +433,8 @@ export const sections = [
   {
     view: 'footer',
     config: {
-      lastUpdated: '2026-08-11',
+      lastUpdated: '2027-01-03',
+      copyright: '2026–2027',
     },
   },
 ];

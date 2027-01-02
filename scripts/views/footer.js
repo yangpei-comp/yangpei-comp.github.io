@@ -30,7 +30,7 @@ export function renderFooter(container, config, ctx) {
       </div>
       <div class="foot__rule" aria-hidden="true"></div>
       <div class="foot__bottom">
-        <span class="foot__copy">© ${date.getFullYear()} ${escapeHtml(ctx.profile.name)}.</span>
+        <span class="foot__copy">© ${escapeHtml(config.copyright ?? String(date.getFullYear()))} ${escapeHtml(ctx.profile.name)}.</span>
       </div>
     </div>
   `;

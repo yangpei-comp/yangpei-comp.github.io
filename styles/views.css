@@ -706,3 +706,97 @@
 @media (max-width: 720px) {
   .foot__bottom { flex-direction: column; gap: 0.5rem; align-items: flex-start; }
 }
+
+/* =============================================================================
+   FIRST / CO-FIRST TOGGLE (publications)
+   - pill switch matching .link-btn; the on-state reuses the co-first
+     asterisk accent (--warm). Non-first entries collapse via the
+     grid-template-rows 0fr transition.
+   ============================================================================= */
+.section__head--split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  max-width: none;
+}
+
+.first-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.45rem 0.3rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0.005em;
+  line-height: 1.45;
+  cursor: pointer;
+  transition:
+    border-color var(--t-fast) var(--ease-snap),
+    box-shadow   var(--t-fast) var(--ease-snap);
+}
+.first-toggle:hover         { border-color: var(--rule-2); box-shadow: var(--shadow-sm); }
+.first-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.first-toggle__track {
+  position: relative;
+  flex: none;
+  width: 2.1rem;
+  height: 1.2rem;
+  border-radius: 999px;
+  background: var(--rule-2);
+  transition: background var(--t-med) var(--ease);
+}
+.first-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.2rem - 4px);
+  height: calc(1.2rem - 4px);
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(20, 18, 12, 0.25);
+  transition: transform var(--t-med) var(--ease);
+}
+.first-toggle[aria-checked="true"] .first-toggle__track { background: var(--warm); }
+.first-toggle[aria-checked="true"] .first-toggle__thumb { transform: translateX(0.9rem); }
+
+/* collapse non-first entries when the switch is on */
+.pub--simple {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows var(--t-med) var(--ease),
+    padding            var(--t-med) var(--ease),
+    opacity            var(--t-fast) var(--ease-snap),
+    border-color       var(--t-med) var(--ease),
+    visibility 0s 0s;
+}
+.pub--simple > article { min-height: 0; overflow: hidden; }
+
+.pub-list--first-only .pub--simple[data-first="false"] {
+  grid-template-rows: 0fr;
+  padding-block: 0;
+  border-bottom-color: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--t-med) var(--ease),
+    padding            var(--t-med) var(--ease),
+    opacity            var(--t-fast) var(--ease-snap),
+    border-color       var(--t-med) var(--ease),
+    visibility 0s var(--t-med);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub--simple,
+  .pub-list--first-only .pub--simple[data-first="false"],
+  .first-toggle__track,
+  .first-toggle__thumb { transition: none; }
+}
